@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form-Validation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+</head>
+<style>
+    body{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg,aqua 30%,blue 100%);
+        object-fit: cover;
+        height: 100vh;
+    }
+
+    #con{
+        
+        width: 300px;
+        height: 500px;
+        border: 3px solid aqua;
+        backdrop-filter: blur(20px);
+        transition: 0.3s ease;
+        border-radius: 30px;
+        
+    }
+
+    #con:hover{
+        transform: scale(1.09);
+        box-shadow: 0 0 15px aqua;
+    }
+
+    #con h2{
+        text-align: center;
+        font-size: 25px;
+        color: white;
+        margin-top: 20px;
+
+    }
+    
+
+    .input{
+        width: 100%;
+        height: 46px;
+        border-radius: 20px;
+        margin-top: 25px;
+        text-align: center;
+        outline: none;
+        border: 2px solid gray;
+    }
+
+    .input:focus{
+        border: 2px solid green;
+    }
+
+    .btn{
+        width: 80%;
+        margin-left: 10%;
+        border: 3px solid aqua;
+        height: 55px;
+        color: black;
+        transition: 0.3s ease;
+        margin-top: 30px;
+        border-radius: 30px;
+    }
+
+    .btn:hover{
+        transform: translateY(-10px);
+        box-shadow: 0 0 15px aqua;
+        background-color: aqua;
+        color: white;
+    }
+
+    .error{
+        color: red;
+        text-align: center;
+        
+
+    }
+</style>
+<body>
+    <div class="container-fluid" id="con">
+        <h2>Register form</h2>
+        <div class="form">
+            <input type="text" placeholder="Enter your Name" class="input" id="name">
+            <div class="error"></div>
+            <input type="email" placeholder="Enter your Email" class="input" id="email">
+            <div class="error"></div>
+            <input type="password" placeholder="Enter your password" class="input" id="password">
+            <div class="error"></div>
+            <input type="password" placeholder="Reconform tour password" class="input" id="Cpassword">
+            <div class="error"></div>
+            <button class="btn" onclick="formValidation()">Submit your form</button>
+        </div>
+    </div>
+
+    <script>
+function formValidation() {
+
+    let name = document.getElementById('name');
+    let email = document.getElementById('email');
+    let password = document.getElementById('password');
+    let Cpassword = document.getElementById('Cpassword');
+
+    let error = document.getElementsByClassName('error');
+
+    // Reset old errors and borders
+    let inputs = [name, email, password, Cpassword];
+    for (let i = 0; i < inputs.length; i++) {
+        inputs[i].style.border = "2px solid gray";
+        error[i].innerHTML = "";
+    }
+
+    let isValid = true;
+
+    // NAME
+    if (name.value.trim() === "") {
+        name.style.border = "2px solid red";
+        error[0].innerHTML = "Name is required";
+        isValid = false;
+    } else {
+        name.style.border = "2px solid green";
+    }
+
+    // EMAIL
+    if (email.value.trim() === "") {
+        email.style.border = "2px solid red";
+        error[1].innerHTML = "Email is required";
+        isValid = false;
+    } 
+    else if (!email.value.includes("@")) {
+        email.style.border = "2px solid red";
+        error[1].innerHTML = "Enter valid email";
+        isValid = false;
+    } 
+    else {
+        email.style.border = "2px solid green";
+    }
+
+    // PASSWORD
+    if (password.value.trim() === "") {
+        password.style.border = "2px solid red";
+        error[2].innerHTML = "Password is required";
+        isValid = false;
+    } 
+    else if (password.value.length < 6) {
+        password.style.border = "2px solid red";
+        error[2].innerHTML = "Minimum 6 characters";
+        isValid = false;
+    } 
+    else {
+        password.style.border = "2px solid green";
+    }
+
+    // CONFIRM PASSWORD
+    if (Cpassword.value.trim() === "") {
+        Cpassword.style.border = "2px solid red";
+        error[3].innerHTML = "Confirm your password";
+        isValid = false;
+    } 
+    else if (password.value !== Cpassword.value) {
+        Cpassword.style.border = "2px solid red";
+        error[3].innerHTML = "Passwords do not match";
+        isValid = false;
+    } 
+    else {
+        Cpassword.style.border = "2px solid green";
+    }
+
+    // FINAL SUCCESS
+    if (isValid) {
+        alert("Form Submitted Successfully 🎉");
+    }
+}
+</script>
+</body>
+</html>
